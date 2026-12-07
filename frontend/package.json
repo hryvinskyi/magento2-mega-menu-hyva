@@ -1,0 +1,23 @@
+{
+    "name": "@hryvinskyi/mega-menu-hyva",
+    "description": "Sources of the mega menu's Alpine.js adapter for Hyvä themes, built into view/frontend/web/js/, and the build of the menu's styles for the Hyvä family's breakpoints, written into view/frontend/web/css/hyva/ by the storefront module's style tool.",
+    "private": true,
+    "type": "module",
+    "engines": {
+        "node": ">=22.15"
+    },
+    "scripts": {
+        "build": "node scripts/build.mjs",
+        "check": "node scripts/check.mjs",
+        "test": "node --import tsx --test 'src/**/*.test.ts' 'test/**/*.test.ts'",
+        "verify-build": "node scripts/verify-build.mjs"
+    },
+    "devDependencies": {
+        "@happy-dom/global-registrator": "21.0.4",
+        "@types/node": "26.6.3",
+        "esbuild": "0.28.2",
+        "happy-dom": "21.0.4",
+        "tsx": "4.23.15",
+        "typescript": "7.0.2"
+    }
+}

@@ -1,0 +1,107 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright (c) 2026. Volodymyr Hryvinskyi. All rights reserved.
+ * Author: Volodymyr Hryvinskyi <volodymyr@hryvinskyi.com>
+ * GitHub: https://github.com/hryvinskyi
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <!--
+        The family of the Hyvä themes: every theme that is, or inherits from, a theme of the Hyva vendor. Tailwind's
+        default breakpoints, a bar from lg, where the Hyvä default header shows its own desktop menu, and the Alpine
+        adapter. Asked before the family every theme belongs to.
+    -->
+    <type name="Hryvinskyi\MegaMenu\Model\Storefront\ThemeFamilies">
+        <arguments>
+            <argument name="families" xsi:type="array">
+                <item name="hyva" xsi:type="object" sortOrder="100">HryvinskyiMegaMenuHyvaFamily</item>
+            </argument>
+        </arguments>
+    </type>
+    <virtualType name="HryvinskyiMegaMenuHyvaFamily"
+                 type="Hryvinskyi\MegaMenuHyva\Model\Storefront\InheritedThemeFamily">
+        <arguments>
+            <argument name="code" xsi:type="string">hyva</argument>
+            <argument name="label" xsi:type="string" translate="true">Hyvä-based</argument>
+            <argument name="baseCodePrefix" xsi:type="string">Hyva/</argument>
+            <argument name="breakpoints" xsi:type="array">
+                <item name="sm" xsi:type="number">640</item>
+                <item name="md" xsi:type="number">768</item>
+                <item name="lg" xsi:type="number">1024</item>
+                <item name="xl" xsi:type="number">1280</item>
+                <item name="2xl" xsi:type="number">1536</item>
+            </argument>
+            <argument name="barFrom" xsi:type="string">lg</argument>
+            <argument name="defaultAdapter" xsi:type="string">alpine</argument>
+        </arguments>
+    </virtualType>
+
+    <!--
+        The menu brings its own button and drawer on these themes. Its styles are written by the storefront module's
+        style tool for the family's breakpoints (frontend, npm run build).
+    -->
+    <type name="Hryvinskyi\MegaMenuFrontend\Model\Render\FamilyPresentations">
+        <arguments>
+            <argument name="presentations" xsi:type="array">
+                <item name="hyva" xsi:type="object">HryvinskyiMegaMenuHyvaPresentation</item>
+            </argument>
+        </arguments>
+    </type>
+    <virtualType name="HryvinskyiMegaMenuHyvaPresentation"
+                 type="Hryvinskyi\MegaMenuFrontend\Model\Render\ConfiguredFamilyPresentation">
+        <arguments>
+            <argument name="ownsDrawer" xsi:type="boolean">false</argument>
+            <argument name="criticalStyle" xsi:type="string">Hryvinskyi_MegaMenuHyva::css/hyva/critical-{bar}.css</argument>
+            <argument name="stylesheet" xsi:type="string">Hryvinskyi_MegaMenuHyva::css/hyva/menu.css</argument>
+        </arguments>
+    </virtualType>
+
+    <!-- The script that opens and closes the menu on these themes: an Alpine component -->
+    <type name="Hryvinskyi\MegaMenu\Model\Storefront\ScriptAdapters">
+        <arguments>
+            <argument name="adapters" xsi:type="array">
+                <item name="alpine" xsi:type="object">HryvinskyiMegaMenuAlpineAdapter</item>
+            </argument>
+        </arguments>
+    </type>
+    <virtualType name="HryvinskyiMegaMenuAlpineAdapter"
+                 type="Hryvinskyi\MegaMenuFrontend\Model\Storefront\ConfiguredScriptAdapter">
+        <arguments>
+            <argument name="code" xsi:type="string">alpine</argument>
+            <argument name="label" xsi:type="string" translate="true">Alpine (Hyvä)</argument>
+        </arguments>
+    </virtualType>
+
+    <!--
+        How the Alpine adapter is started: the menu's nav is the component megaMenu, and the template after it loads
+        the core and the component's script
+    -->
+    <type name="Hryvinskyi\MegaMenuFrontend\Model\Render\AdapterBootstraps">
+        <arguments>
+            <argument name="bootstraps" xsi:type="array">
+                <item name="alpine" xsi:type="object">HryvinskyiMegaMenuAlpineBootstrap</item>
+            </argument>
+        </arguments>
+    </type>
+    <virtualType name="HryvinskyiMegaMenuAlpineBootstrap"
+                 type="Hryvinskyi\MegaMenuFrontend\Model\Render\TemplateAdapterBootstrap">
+        <arguments>
+            <argument name="template" xsi:type="string">Hryvinskyi_MegaMenuHyva::adapter/alpine.phtml</argument>
+            <argument name="rootAttributes" xsi:type="array">
+                <item name="x-data" xsi:type="string">megaMenu</item>
+            </argument>
+        </arguments>
+    </virtualType>
+
+    <!-- The core first, as a plain script that sets its namespace, then the component that starts it -->
+    <type name="Hryvinskyi\MegaMenuHyva\ViewModel\DeferredScripts">
+        <arguments>
+            <argument name="scripts" xsi:type="array">
+                <item name="core" xsi:type="string">Hryvinskyi_MegaMenuFrontend::js/core.js</item>
+                <item name="adapter" xsi:type="string">Hryvinskyi_MegaMenuHyva::js/alpine.js</item>
+            </argument>
+        </arguments>
+    </type>
+</config>

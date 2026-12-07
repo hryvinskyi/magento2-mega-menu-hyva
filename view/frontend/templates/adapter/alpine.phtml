@@ -1,0 +1,19 @@
+<?php
+/**
+ * Copyright (c) 2026. Volodymyr Hryvinskyi. All rights reserved.
+ * Author: Volodymyr Hryvinskyi <volodymyr@hryvinskyi.com>
+ * GitHub: https://github.com/hryvinskyi
+ */
+
+use Hryvinskyi\MegaMenuHyva\ViewModel\DeferredScripts;
+
+/**
+ * Starts the menu's script on a Hyvä page: the menu's core, then the script that registers the Alpine component
+ * `megaMenu` the `nav` is marked as, each a deferred file and no inline script. Alpine starts the core on the `nav`
+ * when it initialises the component.
+ *
+ * @var \Hyva\Theme\Model\ViewModelRegistry $viewModels
+ */
+$scripts = $viewModels->require(DeferredScripts::class);
+?>
+<?= /* @noEscape */ $scripts instanceof DeferredScripts ? $scripts->render() : '' ?>

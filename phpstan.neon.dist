@@ -1,0 +1,9 @@
+parameters:
+    level: 10
+    phpVersion: 80100
+    paths:
+        - .
+    excludePaths:
+        - frontend/node_modules (?)
+    bootstrapFiles:
+        - ../../../../vendor/autoload.php

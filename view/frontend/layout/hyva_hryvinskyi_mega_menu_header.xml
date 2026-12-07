@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright (c) 2026. Volodymyr Hryvinskyi. All rights reserved.
+ * Author: Volodymyr Hryvinskyi <volodymyr@hryvinskyi.com>
+ * GitHub: https://github.com/hryvinskyi
+ */
+-->
+<!--
+The header's menu on a store view with a Hyvä theme, where Hyvä applies this handle after the storefront module's
+own. The Hyvä default header prints its top menu as the child `topmenu` of its header block; the menu takes that
+place, and the theme's top menu is removed from the layout, not hidden, so the category tree it loads is never asked
+for. The menu block the storefront module places for themes built on the platform's own front-end library has no
+place in this header and is removed with it.
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceBlock name="topmenu_generic" remove="true"/>
+        <referenceBlock name="hryvinskyi.mega_menu.header" remove="true"/>
+        <referenceBlock name="header-content">
+            <block class="Hryvinskyi\MegaMenuFrontend\Block\Menu" name="hryvinskyi.mega_menu.hyva_header" as="topmenu"/>
+        </referenceBlock>
+    </body>
+</page>
