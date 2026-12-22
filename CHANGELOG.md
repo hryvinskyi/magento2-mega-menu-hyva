@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Every phrase in the dictionaries of all 26 locales. The new rows are machine-translated.
+
 ### Fixed
 - The storefront header and draft preview take over the theme's menu slot even when the default header has already registered its navigation.
 
