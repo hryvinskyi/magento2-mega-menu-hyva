@@ -9,6 +9,8 @@ declare(strict_types=1);
 
 namespace Hryvinskyi\MegaMenuHyva\Test\Unit\Model\Storefront;
 
+use Hryvinskyi\MegaMenuApi\Api\Data\Storefront\BarTypeInterface;
+use Hryvinskyi\MegaMenuFrontend\Model\Storefront\FamilyColours;
 use Hryvinskyi\MegaMenuHyva\Model\Storefront\InheritedThemeFamily;
 use Magento\Framework\View\Design\ThemeInterface;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -61,7 +63,18 @@ class InheritedThemeFamilyTest extends TestCase
      */
     private function family(string $barFrom): InheritedThemeFamily
     {
-        return new InheritedThemeFamily('hyva', 'Hyvä-based', 'Hyva/', self::BREAKPOINTS, $barFrom, 'alpine');
+        return new InheritedThemeFamily(
+            'hyva',
+            'Hyvä-based',
+            'Hyva/',
+            self::BREAKPOINTS,
+            $barFrom,
+            '%1: %2; a bar at %3.',
+            'alpine',
+            new FamilyColours(),
+            ['ink' => '#333333', 'bar' => '#ffffff', 'panel' => '#ffffff', 'soft' => '#6d6d6d', 'accent' => '#c4281c'],
+            $this->createStub(BarTypeInterface::class)
+        );
     }
 
     /**

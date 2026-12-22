@@ -34,7 +34,47 @@
                 <item name="2xl" xsi:type="number">1536</item>
             </argument>
             <argument name="barFrom" xsi:type="string">lg</argument>
+            <argument name="breakpointsSentence" xsi:type="string" translate="true">%1: %2; the theme’s header turns into a bar at %3.</argument>
             <argument name="defaultAdapter" xsi:type="string">alpine</argument>
+            <argument name="colours" xsi:type="array">
+                <item name="ink" xsi:type="string">#333333</item>
+                <item name="bar" xsi:type="string">#ffffff</item>
+                <item name="panel" xsi:type="string">#ffffff</item>
+                <item name="soft" xsi:type="string">#6d6d6d</item>
+                <item name="accent" xsi:type="string">#c4281c</item>
+            </argument>
+            <argument name="barType" xsi:type="object">HryvinskyiMegaMenuHyvaBarType</argument>
+        </arguments>
+    </virtualType>
+
+    <!--
+        The bar as the storefront's styles draw it on these themes: the system fonts their base sans stack names, so
+        there is no font file to load, the bar's own measures, and the room of a bar 1280 wide that the theme's
+        container pads by 24 on each side before the bar's own gutter of 20.
+    -->
+    <virtualType name="HryvinskyiMegaMenuHyvaBarType" type="Hryvinskyi\MegaMenuFrontend\Model\Storefront\BarType">
+        <arguments>
+            <argument name="fontFamily" xsi:type="string">'Segoe UI', 'Helvetica Neue', Arial, sans-serif</argument>
+            <argument name="fontFile" xsi:type="string"></argument>
+            <argument name="openMark" xsi:type="string">▾</argument>
+            <argument name="outsideMark" xsi:type="string">↗</argument>
+            <argument name="measures" xsi:type="array">
+                <item name="weight" xsi:type="number">600</item>
+                <item name="size" xsi:type="number">14</item>
+                <item name="capsSize" xsi:type="number">12.5</item>
+                <item name="letterSpacing" xsi:type="number">0</item>
+                <item name="capsLetterSpacing" xsi:type="number">0.09</item>
+                <item name="gap" xsi:type="number">28</item>
+                <item name="toggleWidth" xsi:type="number">24</item>
+                <item name="openMarkGap" xsi:type="number">6</item>
+                <item name="outsideMarkGap" xsi:type="number">4</item>
+                <item name="badgeBase" xsi:type="number">18</item>
+                <item name="badgeSize" xsi:type="number">10</item>
+                <item name="badgeWeight" xsi:type="number">600</item>
+                <item name="badgeLetterSpacing" xsi:type="number">0.06</item>
+                <item name="maxWidth" xsi:type="number">1280</item>
+                <item name="sideRoom" xsi:type="number">88</item>
+            </argument>
         </arguments>
     </virtualType>
 
@@ -71,6 +111,7 @@
         <arguments>
             <argument name="code" xsi:type="string">alpine</argument>
             <argument name="label" xsi:type="string" translate="true">Alpine (Hyvä)</argument>
+            <argument name="nameInSentence" xsi:type="string" translate="true">Alpine</argument>
         </arguments>
     </virtualType>
 

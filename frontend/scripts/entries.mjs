@@ -28,14 +28,15 @@ export const OUTPUTS = Object.freeze([
 
 /**
  * Each set of style sheets: its directory, relative to OUT_DIR; the table of breakpoints of the family it serves
- * (the widths the family's registration in etc/di.xml gives: Tailwind's defaults); the critical rules the family
- * adds, relative to the workspace. The menu brings its own button and drawer on these themes, so the family adds
- * none.
+ * (the widths the family's registration in etc/di.xml gives: Tailwind's defaults); the critical and the full rules the
+ * family adds, relative to the workspace. The menu brings its own button and drawer on these themes, so the family adds
+ * no critical rule.
  */
 export const STYLES = Object.freeze([
     Object.freeze({
         dir: 'css/hyva',
         breakpoints: 'sm=640,md=768,lg=1024,xl=1280,2xl=1536',
         addCritical: Object.freeze(/** @type {string[]} */ ([])),
+        addFull: Object.freeze(['styles/theme-header.css']),
     }),
 ]);

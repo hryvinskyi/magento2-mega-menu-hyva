@@ -1,0 +1,23 @@
+/*
+ * Copyright (c) 2026. Volodymyr Hryvinskyi. All rights reserved.
+ * Author: Volodymyr Hryvinskyi <volodymyr@hryvinskyi.com>
+ * GitHub: https://github.com/hryvinskyi
+ */
+
+/*
+ * What the header of these themes asks of the menu. Part of the full stylesheet of the family.
+ *
+ * The theme's header, dialogs and cart drawer lie at 10 to 50: the bottom bar is over the page and under every window,
+ * and the menu's own drawer is right above the bar.
+ */
+:where(.mm, [data-mm-dialog]) {
+    --mm-drawer-z: 45;
+    --mm-bottom-z: 40;
+}
+
+/* Where no script opens the drawer, the opened list takes a line of its own in the header's wrapping row */
+@media (--mm-drawer) {
+    .mm-drawer:has(.mm--bar > .mm__open[open], .mm--bar > noscript > .mm__open[open]) {
+        flex: 0 0 100%;
+    }
+}

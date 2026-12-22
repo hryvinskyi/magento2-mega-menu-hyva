@@ -12,18 +12,21 @@
  */
 import assert from 'node:assert/strict';
 import { afterEach, it } from 'node:test';
+import type { MenuHooks } from '../src/mega-menu.ts';
 import { registerMegaMenu } from '../src/mega-menu.ts';
 import { FakeAlpine, leavePage, menuPage } from './alpine-fake.ts';
 
 afterEach(leavePage);
 
-/** The core as its namespace offers it: records each `nav` it was started on and each it was stopped on. */
+/** The core as its namespace offers it: records each `nav` it was started on, with what, and each it was stopped on. */
 class FakeCore {
     readonly started: HTMLElement[] = [];
     readonly stopped: HTMLElement[] = [];
+    readonly hooks: MenuHooks[] = [];
 
-    start(nav: HTMLElement): { stop(): void; setDrawer(open: boolean): void } {
+    start(nav: HTMLElement, hooks: MenuHooks): { stop(): void; setDrawer(open: boolean): void } {
         this.started.push(nav);
+        this.hooks.push(hooks);
         return {
             stop: () => {
                 this.stopped.push(nav);
@@ -32,6 +35,10 @@ class FakeCore {
         };
     }
 }
+
+/** Whether the core was started or stopped on exactly these elements, in this order. */
+const same = (actual: readonly HTMLElement[], ...expected: readonly HTMLElement[]): boolean =>
+    actual.length === expected.length && actual.every((nav, index) => nav === expected[index]);
 
 function pageWithCore(): { nav: HTMLElement; core: FakeCore; alpine: FakeAlpine } {
     const nav = menuPage();
@@ -46,7 +53,7 @@ it('starts the core on the menu once Alpine makes the menu the component megaMen
 
     alpine.start();
 
-    assert.deepEqual(core.started, [nav]);
+    assert.ok(same(core.started, nav), 'the core was started on the menu, 1 time(s)');
 });
 
 it('does not start the core again when Alpine initialises the same menu a second time', () => {
@@ -56,7 +63,7 @@ it('does not start the core again when Alpine initialises the same menu a second
 
     alpine.initialise(nav);
 
-    assert.deepEqual(core.started, [nav]);
+    assert.ok(same(core.started, nav), 'the core was started on the menu, 1 time(s)');
 });
 
 it('stops the core when Alpine lets the menu go, and starts it afresh when the menu comes back', () => {
@@ -65,10 +72,10 @@ it('stops the core when Alpine lets the menu go, and starts it afresh when the m
     alpine.start();
 
     alpine.destroy(nav);
-    assert.deepEqual(core.stopped, [nav]);
+    assert.ok(same(core.stopped, nav), 'the core was stopped on the menu, 1 time(s)');
 
     alpine.initialise(nav);
-    assert.deepEqual(core.started, [nav, nav]);
+    assert.ok(same(core.started, nav, nav), 'the core was started on the menu, 2 time(s)');
 });
 
 it('initialises the component without an error when the page has no core', () => {
@@ -86,5 +93,50 @@ it('registers the component at once when Alpine is loaded but has not started ye
 
     alpine.initialise(nav);
 
-    assert.deepEqual(core.started, [nav]);
+    assert.ok(same(core.started, nav), 'the core was started on the menu, 1 time(s)');
+});
+
+it('tells the menu the visitor\'s cart: what the theme loaded before Alpine started, then each change until it stops', () => {
+    const { core, alpine } = pageWithCore();
+    const loaded = (count: number): boolean => window.dispatchEvent(new CustomEvent('private-content-loaded', {
+        detail: { data: { cart: { summary_count: count } } },
+    }));
+    registerMegaMenu(window);
+    loaded(2);
+    alpine.start();
+    const told: unknown[] = [];
+
+    const stop = core.hooks[0]?.watchCart((cart) => told.push(cart));
+    loaded(3);
+    stop?.();
+    loaded(4);
+
+    assert.deepEqual(told, [{ summary_count: 2 }, { summary_count: 3 }]);
+});
+
+for (const [shown, opened] of [['in sight', 'field'], ['folded away', 'button']] as const) {
+    it(`opens the theme's search from its ${opened} when the field is ${shown}`, () => {
+        const { core, alpine } = pageWithCore();
+        document.body.insertAdjacentHTML('beforeend', `<button id="menu-search-icon"></button>
+          <div style="display:${shown === 'in sight' ? 'block' : 'none'}"><input id="search"></div>`);
+        let pressed = false;
+        document.getElementById('menu-search-icon')?.addEventListener('click', () => {
+            pressed = true;
+        });
+        registerMegaMenu(window);
+        alpine.start();
+
+        core.hooks[0]?.search.open();
+
+        assert.deepEqual([core.hooks[0]?.search.exists(), document.activeElement?.id, pressed],
+            opened === 'field' ? [true, 'search', false] : [true, '', true]);
+    });
+}
+
+it('has no search to open on a page without one', () => {
+    const { core, alpine } = pageWithCore();
+    registerMegaMenu(window);
+    alpine.start();
+
+    assert.equal(core.hooks[0]?.search.exists(), false);
 });

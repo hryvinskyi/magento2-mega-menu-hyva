@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright (c) 2026. Volodymyr Hryvinskyi. All rights reserved.
+ * Author: Volodymyr Hryvinskyi <volodymyr@hryvinskyi.com>
+ * GitHub: https://github.com/hryvinskyi
+ */
+-->
+<!--
+The render of a menu's draft in a Hyvä store view: the draft in the place the theme's header keeps for its menu, as
+the published menu stands there, in place of the theme's own menu, which beside the draft would be read as part of
+it. The header has no container of the name the render adds its draft to elsewhere, so that block is taken out and
+the draft is added here instead, in one box with the foot of its drawer, as the published menu. The cart drawer is taken out too: it opens over the menu the render is read
+against. The header's cart button stays, printed by the header's own template.
+
+The render takes the container at the end of the body away, and that is where this theme loads Alpine.js, which its
+header and the menu's component run on: the block is moved by name into the container the render keeps for its own
+script, ahead of that script.
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceBlock name="topmenu_generic" remove="true"/>
+        <referenceBlock name="cart-drawer" remove="true"/>
+        <referenceBlock name="hryvinskyi.mega_menu.preview" remove="true"/>
+        <move element="script-alpine-js" destination="hryvinskyi.mega_menu.preview.end" before="-"/>
+        <referenceBlock name="header-content">
+            <container name="hryvinskyi.mega_menu.preview.hyva_drawer" htmlTag="div" htmlClass="mm-drawer">
+                <block class="Hryvinskyi\MegaMenuFrontend\Block\Preview"
+                       name="hryvinskyi.mega_menu.preview.header"
+                       cacheable="false"/>
+            </container>
+        </referenceBlock>
+        <!-- The theme's block still holds the alias until the removal pass. -->
+        <move element="topmenu_generic" destination="header-content" as="hryvinskyi.mega_menu.original"/>
+        <move element="hryvinskyi.mega_menu.preview.hyva_drawer" destination="header-content" as="topmenu"/>
+        <move element="hryvinskyi.mega_menu.drawer_foot" destination="hryvinskyi.mega_menu.preview.hyva_drawer"
+              after="-"/>
+    </body>
+</page>
